@@ -11,6 +11,7 @@ import { ModalShell } from '../events/EventModals';
 import { MemberPicker, memberName } from './MemberPicker';
 import { AmountField, FundChoice, amountError, formatDay, istDay, todayISO } from './PaymentFields';
 import { formatRupees, parseRupees } from './amountWords';
+import { OccasionField, occasionText } from './OccasionField';
 import './admin-payments.css';
 import DateInput from '../DateInput';
 
@@ -32,6 +33,8 @@ export const EditPaymentModal: React.FC<{
   const [amount, setAmount] = useState('');
   const [fund, setFund] = useState('');
   const [paidOn, setPaidOn] = useState('');
+  const [occasion, setOccasion] = useState('');
+  const [occasionNote, setOccasionNote] = useState('');
   const [reason, setReason] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -46,6 +49,8 @@ export const EditPaymentModal: React.FC<{
         setAmount(String(e.amount));
         setFund(e.fundEventId != null ? String(e.fundEventId) : '');
         setPaidOn(istDay(e.paidAt));
+        setOccasion(e.occasion ?? '');
+        setOccasionNote(e.occasionNote ?? '');
       })
       .catch((err) => setLoadError(err?.response?.data?.message || 'Could not load this payment.'));
     getAdminEvents().then((list) => setEvents(list.filter((e) => e.status === 'OPEN'))).catch(() => {});
@@ -63,9 +68,12 @@ export const EditPaymentModal: React.FC<{
     const oldFund = entry.fundEventId != null ? String(entry.fundEventId) : '';
     if (fund !== oldFund) list.push(`For: ${entry.purpose} → ${fundTitle(fund)}`);
     if (paidOn && paidOn !== istDay(entry.paidAt)) list.push(`Received on: ${formatDay(entry.paidAt)} → ${formatDay(paidOn + 'T12:00:00')}`);
+    const oldOcc = occasionText(entry.occasion, entry.occasionNote) || 'none';
+    const newOcc = occasionText(occasion, occasion ? occasionNote.trim() : '') || 'none';
+    if (oldOcc !== newOcc) list.push(`Occasion: ${oldOcc} → ${newOcc}`);
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [entry, member, n, fund, paidOn, events]);
+  }, [entry, member, n, fund, paidOn, events, occasion, occasionNote]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,7 +89,8 @@ export const EditPaymentModal: React.FC<{
     setError('');
     try {
       const saved = await correctAdminPayment(entry.orderId, {
-        userEmail: member.email, amount: n, fundEventId: fund ? Number(fund) : null, paidOn, reason: reason.trim()
+        userEmail: member.email, amount: n, fundEventId: fund ? Number(fund) : null, paidOn, reason: reason.trim(),
+        occasion: occasion || undefined, occasionNote: occasion ? occasionNote.trim() || undefined : undefined
       });
       onSaved(saved);
     } catch (err: any) {
@@ -133,6 +142,11 @@ export const EditPaymentModal: React.FC<{
             <label className="form-label required" htmlFor="ep-date">Received on</label>
             <DateInput id="ep-date" className="form-input ap-date" value={paidOn} max={todayISO()} disabled={busy}
               onChange={(e) => setPaidOn(e.target.value)} />
+          </div>
+          <div className="form-group">
+            <span className="form-label">Special occasion <span className="form-label-optional">(optional)</span></span>
+            <OccasionField idPrefix="ep" value={occasion} note={occasionNote} disabled={busy}
+              onChange={(o, nt) => { setOccasion(o); setOccasionNote(nt); }} />
           </div>
           {changes.length > 0 && (
             <div className="ap-changes" role="status">

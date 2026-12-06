@@ -18,6 +18,7 @@ import { getEventExpenses, getEvents } from '../app/modules/events/core/_request
 import type { FundEventDTO, FundEventExpenseDTO } from '../app/modules/events/core/_models';
 import { RefundModal } from '../components/events/EventModals';
 import { EditPaymentModal } from '../components/admin/EditPaymentModal';
+import { OccasionChip } from '../components/admin/OccasionField';
 
 const PAYMENT_METHODS: { value: string; label: string }[] = [
   { value: 'UPI', label: 'UPI' },
@@ -254,7 +255,10 @@ const ContributionsTable: React.FC<{ onTotal: (total: number) => void; onChanged
                           </div>
                         </div>
                       </td>
-                      <td><PurposeChip purpose={row.purpose} eventId={row.fundEventId} /></td>
+                      <td>
+                        <PurposeChip purpose={row.purpose} eventId={row.fundEventId} />
+                        {row.occasion && <> <OccasionChip occasion={row.occasion} note={row.occasionNote} /></>}
+                      </td>
                       <td>{formatDate(row.paymentDate)}</td>
                       <td className="amount-cell">
                         {formatCurrency(row.amount)}

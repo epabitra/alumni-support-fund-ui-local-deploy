@@ -75,7 +75,8 @@ const ADMIN_GROUPS: NavGroup[] = [
     label: 'Manage',
     items: [
       { to: '/admin/schools', label: 'Schools', icon: 'school' },
-      { to: '/admin/users', label: 'Users', icon: 'people' }
+      { to: '/admin/users', label: 'Users', icon: 'people' },
+      { to: '/admin/activity', label: 'Activity log', icon: 'clipboard' }
     ]
   }
 ];

@@ -87,6 +87,9 @@ export interface PaymentTransactionDTO {
   fundEventId?: number | null;
   /** Given back so far for this donation */
   refundedAmount?: number;
+  /** Special day code and the member's own note */
+  occasion?: string | null;
+  occasionNote?: string | null;
 }
 
 export interface PublicPaymentHistoryDTO {
@@ -114,6 +117,9 @@ export interface PublicPaymentHistoryDTO {
   editable?: boolean;
   /** Admins only: when it was last corrected */
   correctedAt?: string | null;
+  /** Special day label, e.g. "Birthday"; the note is for admins only */
+  occasion?: string | null;
+  occasionNote?: string | null;
 }
 
 export interface FundBalanceDTO {
@@ -151,6 +157,8 @@ export interface ReceiptDTO {
   /** Event title, or "General Fund" */
   purpose?: string;
   refundedAmount?: number;
+  /** "Birthday - Riya's 5th birthday" */
+  occasion?: string | null;
   generatedAt: string; // ISO
 }
 

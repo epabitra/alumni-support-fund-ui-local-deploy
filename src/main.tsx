@@ -10,6 +10,7 @@ import './styles/modal-layout.css';
 // Phone layer last, so it wins over page styles
 import './styles/mobile-app.css';
 import ResponsiveTables from './components/ResponsiveTables';
+import ActivityTracker from './components/ActivityTracker';
 
 // Setup axios interceptors
 setupAxios(axios);
@@ -25,6 +26,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         <AuthInit>
           <App />
           <ResponsiveTables />
+          <ActivityTracker />
         </AuthInit>
       </AuthProvider>
     </BrowserRouter>

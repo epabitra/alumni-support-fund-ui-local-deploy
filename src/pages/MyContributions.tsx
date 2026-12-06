@@ -8,6 +8,7 @@ import type { UserContributionSummaryDTO, PaymentTransactionDTO, ReceiptDTO } fr
 import '../styles/dashboard.css';
 import '../styles/payment.css';
 import '../styles/events.css';
+import { OccasionChip } from '../components/admin/OccasionField';
 
 const PAGE_SIZE = 10;
 
@@ -216,6 +217,8 @@ const MyContributions: React.FC = () => {
                           ) : (
                             <span className="purpose-chip">{tx.purpose || 'General Fund'}</span>
                           )}
+                          {tx.occasion && <> <OccasionChip occasion={tx.occasion} note={tx.occasionNote} /></>}
+                          {tx.occasionNote && <small className="occasion-note-text">{tx.occasionNote}</small>}
                         </td>
                         <td className="transaction-id-cell">
                           <span className="transaction-id-text" title={tx.transactionId}>{tx.transactionId}</span>

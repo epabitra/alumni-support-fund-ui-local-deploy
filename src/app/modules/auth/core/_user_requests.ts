@@ -103,6 +103,9 @@ export interface AdminAddPaymentRequest {
   fundEventId?: number;
   /** Day the money was received, yyyy-MM-dd; empty = today */
   paidOn?: string;
+  /** BIRTHDAY, ANNIVERSARY, IN_MEMORY, FESTIVAL, OTHER */
+  occasion?: string;
+  occasionNote?: string;
 }
 
 export interface PaymentCorrectionDTO {
@@ -135,6 +138,8 @@ export interface AdminPaymentEntry {
   userEmail?: string;
   userPhone?: string | null;
   correctedAt?: string | null;
+  occasion?: string | null;
+  occasionNote?: string | null;
   editable: boolean;
   notEditableReason?: string | null;
   corrections: PaymentCorrectionDTO[];
@@ -147,6 +152,8 @@ export interface AdminPaymentCorrection {
   fundEventId: number | null;
   paidOn: string;
   reason: string;
+  occasion?: string;
+  occasionNote?: string;
 }
 
 /** Payments recorded by admins, newest first */

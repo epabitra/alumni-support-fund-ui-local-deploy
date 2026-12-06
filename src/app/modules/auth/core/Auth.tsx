@@ -3,6 +3,7 @@ import { UserModel } from './_models';
 import { AuthModel } from './_models';
 import * as authHelper from './AuthHelpers';
 import { getUserByToken } from './_requests';
+import { reportLogout } from '../../activity/_requests';
 
 type AuthContextProps = {
   auth: AuthModel | undefined;
@@ -40,6 +41,8 @@ export const AuthProvider: FC<WithChildren> = ({ children }) => {
   };
 
   const logout = () => {
+    // Tell the activity log who signed out, then forget the token (the request has already been sent)
+    if (auth?.api_token) reportLogout();
     saveAuth(undefined);
     setCurrentUser(undefined);
   };

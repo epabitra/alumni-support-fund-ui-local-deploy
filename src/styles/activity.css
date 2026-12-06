@@ -1,0 +1,403 @@
+/* Admin activity log */
+
+/* ---------------- Today at a glance ---------------- */
+.act-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.act-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.9rem;
+  background: #fff;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+.act-stat.clickable {
+  cursor: pointer;
+}
+
+.act-stat.clickable:hover {
+  border-color: #d4a017;
+}
+
+.act-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.act-stat strong {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.act-stat small {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.act-stat.online {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.act-stat.ok strong {
+  color: #15803d;
+}
+
+.act-stat.warn {
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.act-stat.warn strong {
+  color: #b45309;
+}
+
+.act-stat.alert {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.act-stat.alert strong {
+  color: #b91c1c;
+}
+
+.act-live-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  animation: act-pulse 1.8s infinite;
+}
+
+@keyframes act-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+  70% { box-shadow: 0 0 0 0.45rem rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* ---------------- Card headers ---------------- */
+.act-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.admin-card .act-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1.15rem;
+}
+
+.act-sub,
+.act-empty {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.act-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: #475569;
+  cursor: pointer;
+}
+
+.act-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #996c00;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.act-link:hover {
+  text-decoration: underline;
+}
+
+.act-user-filter {
+  margin: -0.25rem 0 0.75rem;
+  font-size: 0.875rem;
+  color: #334155;
+}
+
+/* ---------------- Online now ---------------- */
+.act-online-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.act-online-list li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.6rem 0.2rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.act-online-list li:last-child {
+  border-bottom: 0;
+}
+
+.act-online-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.act-online-text strong {
+  color: #0f172a;
+}
+
+.act-online-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.act-online-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #15803d;
+  white-space: nowrap;
+}
+
+.act-online-time small {
+  font-weight: 400;
+  color: #64748b;
+}
+
+.act-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  color: #78350f;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.act-avatar.small {
+  width: 2.1rem;
+  height: 2.1rem;
+  font-size: 0.72rem;
+}
+
+.act-avatar.visitor {
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+/* ---------------- Levels (colours) ---------------- */
+.act-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: -0.25rem 0 0.9rem;
+}
+
+.sev-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sev-badge.sev-info {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.sev-badge.sev-notice {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.sev-badge.sev-warning {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.sev-badge.sev-critical {
+  background: #dc2626;
+  color: #fff;
+}
+
+/* Row colours: a stripe on the left, tinted for things to check */
+.act-table tr.act-row > td:first-child {
+  box-shadow: inset 4px 0 0 transparent;
+}
+
+.act-table tr.sev-notice > td:first-child {
+  box-shadow: inset 4px 0 0 #3b82f6;
+}
+
+.act-table tr.sev-warning > td {
+  background: #fffbeb !important;
+}
+
+.act-table tr.sev-warning > td:first-child {
+  box-shadow: inset 4px 0 0 #f59e0b;
+}
+
+.act-table tr.sev-critical > td {
+  background: #fef2f2 !important;
+}
+
+.act-table tr.sev-critical > td:first-child {
+  box-shadow: inset 4px 0 0 #dc2626;
+}
+
+/* Cards (phones, or when the table does not fit) */
+table[data-rt-cards].act-table tr.sev-notice {
+  border-left: 4px solid #3b82f6 !important;
+}
+
+table[data-rt-cards].act-table tr.sev-warning {
+  border-left: 4px solid #f59e0b !important;
+  background: #fffbeb !important;
+}
+
+table[data-rt-cards].act-table tr.sev-critical {
+  border-left: 4px solid #dc2626 !important;
+  background: #fef2f2 !important;
+}
+
+table[data-rt-cards].act-table tr > td:first-child {
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+table[data-rt-cards].act-table tr > td {
+  background: transparent !important;
+}
+
+/* ---------------- Cells ---------------- */
+.act-type {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.35rem;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.act-type.t-login,
+.act-type.t-logout {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.act-type.t-login_failed,
+.act-type.t-access_denied,
+.act-type.t-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.act-type.t-security {
+  background: #fde68a;
+  color: #78350f;
+}
+
+.act-type.t-action {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.act-detail {
+  color: #0f172a;
+  font-size: 0.875rem;
+}
+
+.act-page code {
+  font-size: 0.75rem;
+  color: #475569;
+  background: none;
+  overflow-wrap: anywhere;
+}
+
+.act-status,
+.act-when small,
+.act-device small {
+  display: block;
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.act-when,
+.act-device {
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+
+/* Who: room for the name, email on one line */
+.act-table td:first-child {
+  min-width: 14rem;
+}
+
+.act-table .contributor-text {
+  min-width: 0;
+}
+
+.act-table .contributor-name,
+.act-table .contributor-email {
+  display: block;
+  max-width: 15rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.act-table .contributor-email {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+table[data-rt-cards].act-table td:first-child {
+  min-width: 0;
+}

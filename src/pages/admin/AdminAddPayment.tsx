@@ -18,6 +18,7 @@ import ReceiptContainer from '../../components/Receipt/ReceiptContainer';
 import { MemberPicker, initials, memberName, type MemberPickerHandle } from '../../components/admin/MemberPicker';
 import { AmountField, FundChoice, amountError, formatDay, todayISO } from '../../components/admin/PaymentFields';
 import { EditPaymentModal } from '../../components/admin/EditPaymentModal';
+import { OccasionChip, OccasionField, occasionText } from '../../components/admin/OccasionField';
 import { formatRupees, parseRupees } from '../../components/admin/amountWords';
 import '../../styles/professional-ui.css';
 import '../../styles/events.css';
@@ -32,6 +33,8 @@ interface Done {
   amount: number;
   purpose: string;
   paidOn: string;
+  occasion: string;
+  occasionNote: string;
 }
 
 /** Receipt of one payment in a dialog, so it never lingers on the form */
@@ -72,6 +75,8 @@ const AdminAddPayment: React.FC = () => {
   /** '' = General Fund */
   const [fund, setFund] = useState<string>(searchParams.get('event') ?? '');
   const [paidOn, setPaidOn] = useState(todayISO());
+  const [occasion, setOccasion] = useState('');
+  const [occasionNote, setOccasionNote] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -124,6 +129,8 @@ const AdminAddPayment: React.FC = () => {
     setMember(null);
     setAmount('');
     setPaidOn(todayISO());
+    setOccasion('');
+    setOccasionNote('');
     setSubmitted(false);
     setError('');
     setNotice('');
@@ -145,9 +152,11 @@ const AdminAddPayment: React.FC = () => {
         userEmail: member.email,
         amount: n,
         fundEventId: chosenEvent ? chosenEvent.id : undefined,
-        paidOn
+        paidOn,
+        occasion: occasion || undefined,
+        occasionNote: occasion ? occasionNote.trim() || undefined : undefined
       });
-      setDone({ result: res.data, member, amount: n, purpose: res.data.purpose || purpose, paidOn });
+      setDone({ result: res.data, member, amount: n, purpose: res.data.purpose || purpose, paidOn, occasion, occasionNote: occasionNote.trim() });
       loadRecent(0);
     } catch (err: any) {
       setError(err?.response?.data?.message || err?.response?.data?.fieldErrors?.[0]?.message || 'Could not record the payment.');
@@ -174,6 +183,7 @@ const AdminAddPayment: React.FC = () => {
                 <p className="ap-done-line">
                   from <strong>{memberName(done.member)}</strong> for <strong>{done.purpose}</strong>, received {formatDay(done.paidOn + 'T12:00:00')}
                 </p>
+                {done.occasion && <p className="ap-done-occasion">{occasionText(done.occasion, done.occasionNote)}</p>}
                 <p className="ap-done-ref">Reference {done.result.orderId} · a receipt was emailed to {done.member.email}</p>
                 <div className="ap-done-actions">
                   <button type="button" className="btn btn-primary" onClick={reset} autoFocus>+ Record another payment</button>
@@ -218,12 +228,21 @@ const AdminAddPayment: React.FC = () => {
                   </div>
                 </div>
 
+                <div className="ap-step">
+                  <span className="ap-step-no" aria-hidden>5</span>
+                  <div className="ap-step-body">
+                    <span className="ap-label">Special occasion? <span className="form-label-optional">(optional)</span></span>
+                    <OccasionField idPrefix="ap" value={occasion} note={occasionNote} disabled={busy}
+                      onChange={(o, nt) => { setOccasion(o); setOccasionNote(nt); }} />
+                  </div>
+                </div>
+
                 {error && <div className="alert alert-danger" role="alert">{error}</div>}
 
                 <div className="ap-submit-bar">
                   <p className="ap-summary">
                     {ready
-                      ? <>Recording <strong>{formatRupees(n)}</strong> from <strong>{memberName(member!)}</strong> for <strong>{purpose}</strong>.</>
+                      ? <>Recording <strong>{formatRupees(n)}</strong> from <strong>{memberName(member!)}</strong> for <strong>{purpose}</strong>{occasion ? <> · {occasionText(occasion, occasionNote.trim())}</> : null}.</>
                       : 'Choose the member and enter the amount.'}
                   </p>
                   <button type="submit" className="btn btn-primary ap-submit" disabled={busy}>
@@ -252,6 +271,7 @@ const AdminAddPayment: React.FC = () => {
                       <small>
                         {r.purpose} · {formatDay(r.paidAt)}
                         {r.correctedAt && <span className="ap-tag" title={`Corrected ${formatDay(r.correctedAt)}`}>edited</span>}
+                        {r.occasion && <> <OccasionChip occasion={r.occasion} note={r.occasionNote} /></>}
                       </small>
                     </div>
                     <div className="ap-recent-side">
@@ -286,6 +306,8 @@ const AdminAddPayment: React.FC = () => {
                   ...done,
                   amount: entry.amount,
                   purpose: entry.purpose,
+                  occasion: entry.occasion ?? '',
+                  occasionNote: entry.occasionNote ?? '',
                   member: { ...done.member, email: entry.userEmail || done.member.email, firstName: entry.userName, lastName: '' }
                 });
               }

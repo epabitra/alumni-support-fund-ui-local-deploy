@@ -33,6 +33,7 @@ import AdminStudents from './pages/admin/AdminStudents';
 import AdminSelection from './pages/admin/AdminSelection';
 import AdminReviews from './pages/admin/AdminReviews';
 import AdminUsers from './pages/admin/AdminUsers';
+import AdminActivity from './pages/admin/AdminActivity';
 import AdminAddPayment from './pages/admin/AdminAddPayment';
 import AdminScholarshipPayments from './pages/admin/AdminScholarshipPayments';
 
@@ -187,6 +188,14 @@ function App() {
         element={
           <ProtectedRoute requiredRole={ROLE_ADMIN}>
             <AdminReviews />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/activity"
+        element={
+          <ProtectedRoute requiredRole={ROLE_ADMIN}>
+            <AdminActivity />
           </ProtectedRoute>
         }
       />

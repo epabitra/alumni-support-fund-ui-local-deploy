@@ -696,3 +696,39 @@
   vertical-align: middle;
   cursor: help;
 }
+
+
+/* ---------------- Occasion (birthday, anniversary …) ---------------- */
+.occasion-options .ap-chip {
+  white-space: nowrap;
+}
+
+.occasion-note {
+  margin: 0.5rem 0 0 !important;
+  max-width: 28rem;
+}
+
+.occasion-chip {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: #fce7f3;
+  color: #9d174d;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.occasion-note-text {
+  display: block;
+  margin-top: 0.15rem;
+  color: #9d174d;
+  font-size: 0.75rem;
+}
+
+.ap-done-occasion {
+  margin: 0.4rem 0 0;
+  color: #9d174d;
+  font-weight: 600;
+}

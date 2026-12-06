@@ -78,6 +78,12 @@ const ReceiptView = forwardRef<HTMLDivElement, ReceiptViewProps>(function Receip
             <span className="receipt-value">{data.purpose}</span>
           </div>
         )}
+        {data.occasion && (
+          <div className="receipt-detail-row">
+            <span className="receipt-label">Occasion</span>
+            <span className="receipt-value">{data.occasion}</span>
+          </div>
+        )}
         {data.refundedAmount != null && data.refundedAmount > 0 && (
           <div className="receipt-detail-row">
             <span className="receipt-label">Refunded</span>
